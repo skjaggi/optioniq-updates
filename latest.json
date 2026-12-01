@@ -1,8 +1,12 @@
 {
- "version": "1.15.1",
- "date": "2026-11-30",
- "notes": "What's new in 1.15.1:\n• 🏦 Stocks: next to Filtered Net Gain/Loss you now see Total Value, what the stocks shown are worth today (shares × current price). It follows your search and filters, so pick one account or one stock to see its value and its gain or loss side by side",
+ "version": "1.15.2",
+ "date": "2026-12-01",
+ "notes": "What's new in 1.15.2:\n• 🏦 Stocks: ⚙ Filters has new choices: Shares (at least or at most a number, for example at least 100), Market Value (at least or at most a dollar amount), Gain or Loss (winners, losers, or up or down at least a % you type), Calls on it (has an open call or no open call), and Held (a year or less, or more than a year)\n• Status names are clearer: \"All (holding and sold)\" and \"Holding (not sold)\"\n• Total Value and Filtered Net Gain/Loss add up only the stocks the filters leave showing",
  "history": [
+  {
+   "version": "1.15.2",
+   "notes": "What's new in 1.15.2:\n• 🏦 Stocks: ⚙ Filters has new choices: Shares (at least or at most a number, for example at least 100), Market Value (at least or at most a dollar amount), Gain or Loss (winners, losers, or up or down at least a % you type), Calls on it (has an open call or no open call), and Held (a year or less, or more than a year)\n• Status names are clearer: \"All (holding and sold)\" and \"Holding (not sold)\"\n• Total Value and Filtered Net Gain/Loss add up only the stocks the filters leave showing"
+  },
   {
    "version": "1.15.1",
    "notes": "What's new in 1.15.1:\n• 🏦 Stocks: next to Filtered Net Gain/Loss you now see Total Value, what the stocks shown are worth today (shares × current price). It follows your search and filters, so pick one account or one stock to see its value and its gain or loss side by side"
@@ -86,10 +90,10 @@
  ],
  "windows": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-  "sha256": "eedb9798e3dbaa4dd7576af7a4cf9ba2fc1675bed851b1e3af35a7134e6acb1d"
+  "sha256": "8963fadcb5e3ee5b94a494fd79f8928b76f718b8cff07847848f40c3b1e37397"
  },
  "mac": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-  "sha256": "dcb7495aa7780e5123f0a0ef88f28d2092784b1ac12c5f945932531fb6f8c534"
+  "sha256": "f3e9501819aa4f3c1472307c3cfe40bc7073c783311b6eaf530d78433a23b155"
  }
 }
