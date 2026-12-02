@@ -1,8 +1,12 @@
 {
- "version": "1.15.2",
- "date": "2026-12-01",
- "notes": "What's new in 1.15.2:\n• 🏦 Stocks: ⚙ Filters has new choices: Shares (at least or at most a number, for example at least 100), Market Value (at least or at most a dollar amount), Gain or Loss (winners, losers, or up or down at least a % you type), Calls on it (has an open call or no open call), and Held (a year or less, or more than a year)\n• Status names are clearer: \"All (holding and sold)\" and \"Holding (not sold)\"\n• Total Value and Filtered Net Gain/Loss add up only the stocks the filters leave showing",
+ "version": "1.15.3",
+ "date": "2026-12-02",
+ "notes": "What's new in 1.15.3:\n• The all-time high (ATH) shown next to S&P 500 (SPY) and Nasdaq 100 (QQQ) is now correct. Before, OptionIQ only counted days it was open, so it missed the Oct 6 record. Now each 🔄 Update Prices looks back over the past year and keeps the real highest price and its date",
  "history": [
+  {
+   "version": "1.15.3",
+   "notes": "What's new in 1.15.3:\n• The all-time high (ATH) shown next to S&P 500 (SPY) and Nasdaq 100 (QQQ) is now correct. Before, OptionIQ only counted days it was open, so it missed the Oct 6 record. Now each 🔄 Update Prices looks back over the past year and keeps the real highest price and its date"
+  },
   {
    "version": "1.15.2",
    "notes": "What's new in 1.15.2:\n• 🏦 Stocks: ⚙ Filters has new choices: Shares (at least or at most a number, for example at least 100), Market Value (at least or at most a dollar amount), Gain or Loss (winners, losers, or up or down at least a % you type), Calls on it (has an open call or no open call), and Held (a year or less, or more than a year)\n• Status names are clearer: \"All (holding and sold)\" and \"Holding (not sold)\"\n• Total Value and Filtered Net Gain/Loss add up only the stocks the filters leave showing"
@@ -90,10 +94,10 @@
  ],
  "windows": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-  "sha256": "8963fadcb5e3ee5b94a494fd79f8928b76f718b8cff07847848f40c3b1e37397"
+  "sha256": "7f1a72809c5c224e3c53c0f0c3540f18c5d6c97835f1718cc323eb4cc8825d56"
  },
  "mac": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-  "sha256": "f3e9501819aa4f3c1472307c3cfe40bc7073c783311b6eaf530d78433a23b155"
+  "sha256": "6ccb434b0858169dec1437c0a2fc3c6c9e136ed7a55f163acd3f72525df26d54"
  }
 }
