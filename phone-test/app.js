@@ -279,13 +279,15 @@
   }
   // All-time high per symbol: starts from the past year's highest high and only moves up.
   var mktAth = load("oiq_market_ath", {});
+  Object.keys(mktAth).forEach(function (k) { if (!mktAth[k] || !mktAth[k].y) delete mktAth[k]; });   // only ATHs that started from a year of highs
   function ratchetAth(quotes) {
     var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }), changed = false;
     Object.keys(quotes).forEach(function (sym) {
       var q = quotes[sym], best = null, date = null;
+      if (!(q.yearHigh > 0) && !mktAth[sym]) return;   // no year of highs yet: show no ATH rather than a wrong one
       if (q.yearHigh > 0) { best = q.yearHigh; date = q.yearHighDate || today; }
       [q.dayHigh, q.price].forEach(function (v) { if (v > 0 && (best === null || v > best)) { best = v; date = today; } });
-      if (best !== null && (!mktAth[sym] || best > mktAth[sym].price)) { mktAth[sym] = { price: best, date: date }; changed = true; }
+      if (best !== null && (!mktAth[sym] || best > mktAth[sym].price)) { mktAth[sym] = { price: best, date: date, y: true }; changed = true; }
     });
     if (changed) keep("oiq_market_ath", mktAth);
   }
