@@ -1,8 +1,12 @@
 {
- "version": "1.15.3",
- "date": "2026-12-02",
- "notes": "What's new in 1.15.3:\n• The all-time high (ATH) shown next to S&P 500 (SPY) and Nasdaq 100 (QQQ) is now correct. Before, OptionIQ only counted days it was open, so it missed the Oct 6 record. Now each 🔄 Update Prices looks back over the past year and keeps the real highest price and its date",
+ "version": "1.16",
+ "date": "2026-12-03",
+ "notes": "What's new in 1.16:\n• New line at the top right: the S&P 500 and the Nasdaq themselves. During market hours (9:30 AM to 4 PM New York time) they show the real indexes with a green OPEN tag; when the market is closed they switch to the futures (S&P 500 and Nasdaq 100 futures) with an amber FUTURES tag\n• Each shows today's change in points and %, and its all-time high (ATH) with how far below it the price is now\n• The S&P 500 sits right above SPY and the Nasdaq right above QQQ. The numbers refresh every 2 minutes and need no price key",
  "history": [
+  {
+   "version": "1.16",
+   "notes": "What's new in 1.16:\n• New line at the top right: the S&P 500 and the Nasdaq themselves. During market hours (9:30 AM to 4 PM New York time) they show the real indexes with a green OPEN tag; when the market is closed they switch to the futures (S&P 500 and Nasdaq 100 futures) with an amber FUTURES tag\n• Each shows today's change in points and %, and its all-time high (ATH) with how far below it the price is now\n• The S&P 500 sits right above SPY and the Nasdaq right above QQQ. The numbers refresh every 2 minutes and need no price key"
+  },
   {
    "version": "1.15.3",
    "notes": "What's new in 1.15.3:\n• The all-time high (ATH) shown next to S&P 500 (SPY) and Nasdaq 100 (QQQ) is now correct. Before, OptionIQ only counted days it was open, so it missed the Oct 6 record. Now each 🔄 Update Prices looks back over the past year and keeps the real highest price and its date"
@@ -94,10 +98,10 @@
  ],
  "windows": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-  "sha256": "7f1a72809c5c224e3c53c0f0c3540f18c5d6c97835f1718cc323eb4cc8825d56"
+  "sha256": "72aa6c3f1c9031142703f1be187a6c2c4a226fe2d570867d9235ff5e2d6b6516"
  },
  "mac": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-  "sha256": "6ccb434b0858169dec1437c0a2fc3c6c9e136ed7a55f163acd3f72525df26d54"
+  "sha256": "90c7d3d10240a39d086d04b24414986654d106d78a31779e575547bd0b20f330"
  }
 }
