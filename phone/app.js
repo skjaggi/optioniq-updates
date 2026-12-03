@@ -197,6 +197,7 @@
   // prices), then live stock prices from Finnhub.
   // Then live option prices from the OptionIQ price server, when there is one.
   function refreshPrices() {
+    loadMarkets(true);
     var go = function () { optionPrices().then(stockPrices); };
     sync().then(go, go);
   }
@@ -241,6 +242,87 @@
       if (got) prices.optAt = new Date().toISOString();
       keep("oiq_prices", prices);
     });
+  }
+
+  // ---- S&P 500 / Nasdaq 100 (Home) -------------------------------------------
+  // The indexes during regular market hours (9:30 AM - 4 PM New York time on
+  // weekdays with a session today), the futures when the market is closed.
+  // From the OptionIQ price server; loaded when Home shows and on Refresh prices.
+  var mkt = load("oiq_markets", null), mktBusy = false, mktTried = 0;
+  // Nasdaq = the Nasdaq Composite; it has no futures, so the Nasdaq 100 futures show when closed.
+  var MARKET_PAIRS = [{ name: "S&P 500", futName: "S&P 500", index: "^GSPC", futures: "ES=F", fund: "SPY", fundName: "S&P 500 (SPY)" },
+                      { name: "Nasdaq", futName: "Nasdaq 100", index: "^IXIC", futures: "NQ=F", fund: "QQQ", fundName: "Nasdaq 100 (QQQ)" }];
+  function nyClockOpen() {
+    try {
+      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+      var g = function (k) { var x = p.filter(function (y) { return y.type === k; })[0]; return x ? x.value : ""; };
+      if (g("weekday") === "Sat" || g("weekday") === "Sun") return false;
+      var m = parseInt(g("hour"), 10) * 60 + parseInt(g("minute"), 10);
+      return m >= 570 && m < 960;
+    } catch (e) { return false; }
+  }
+  function indexOpen(q) {
+    if (!nyClockOpen()) return false;
+    if (q && q.sessionStart && q.sessionEnd) { var t = Date.now() / 1000; return t >= q.sessionStart - 60 && t < q.sessionEnd + 60; }
+    return true;
+  }
+  function loadMarkets(force) {
+    if (!PRICE_SERVER || mktBusy) return Promise.resolve();
+    // At most one try every 2 minutes on its own (render calls this), so a
+    // failed answer can't start a loop.
+    if (!force && Date.now() - mktTried < 120000) return Promise.resolve();
+    mktBusy = true; mktTried = Date.now();
+    return fetch(PRICE_SERVER + "/markets", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok && j.quotes) { j.got = Date.now(); mkt = j; keep("oiq_markets", mkt); ratchetAth(j.quotes); }
+    }).catch(function () { /* keep the last numbers */ }).then(function () {
+      mktBusy = false; if (ui.tab === "markets") render();
+    });
+  }
+  // All-time high per symbol: starts from the past year's highest high and only moves up.
+  var mktAth = load("oiq_market_ath", {});
+  Object.keys(mktAth).forEach(function (k) { if (!mktAth[k] || !mktAth[k].y) delete mktAth[k]; });   // only ATHs that started from a year of highs
+  function ratchetAth(quotes) {
+    var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }), changed = false;
+    Object.keys(quotes).forEach(function (sym) {
+      var q = quotes[sym], best = null, date = null;
+      if (!(q.yearHigh > 0) && !mktAth[sym]) return;   // no year of highs yet: show no ATH rather than a wrong one
+      if (q.yearHigh > 0) { best = q.yearHigh; date = q.yearHighDate || today; }
+      [q.dayHigh, q.price].forEach(function (v) { if (v > 0 && (best === null || v > best)) { best = v; date = today; } });
+      if (best !== null && (!mktAth[sym] || best > mktAth[sym].price)) { mktAth[sym] = { price: best, date: date, y: true }; changed = true; }
+    });
+    if (changed) keep("oiq_market_ath", mktAth);
+  }
+  // Markets tab: each index (or its futures when the market is closed) with the
+  // fund that follows it underneath, every one with today's change and ATH.
+  function marketsScreen() {
+    loadMarkets(false);
+    var h = header("Markets", "S&P 500 and Nasdaq");
+    if (!mkt || !mkt.quotes) return h + '<p class="muted center">' + (mktBusy ? "Getting market prices…" : "No market prices yet. Tap Refresh.") + "</p>" +
+      '<div class="actions"><button class="btn primary" data-act="mkt-refresh">Refresh</button></div>';
+    var q = mkt.quotes;
+    var fmt = function (v) { return Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var line = function (d, name, tagHtml, big) {
+      var up = (d.change || 0) >= 0, a = mktAth[d.symbol], out;
+      out = '<div class="row"><span><b>' + esc(name) + "</b> " + tagHtml + "</span>" +
+            '<b style="font-size:' + (big ? "20px" : "16px") + '">' + fmt(d.price) + "</b></div>";
+      out += '<div class="row"><span class="small" style="color:var(--amber)">' +
+             (a ? "ATH " + fmt(a.price) + ' <span class="' + (d.price >= a.price ? "up" : "down") + '">(' + (d.price >= a.price ? "+" : "") + ((d.price - a.price) / a.price * 100).toFixed(2) + "%)</span>" : "") + "</span>" +
+             (d.change != null ? '<span class="' + (up ? "up" : "down") + ' small">' + (up ? "▲ " : "▼ ") + fmt(Math.abs(d.change)) + " (" + Math.abs(d.changePct).toFixed(2) + "%)</span>" : "") + "</div>";
+      return out;
+    };
+    MARKET_PAIRS.forEach(function (p) {
+      var idx = q[p.index], fut = q[p.futures], fund = q[p.fund], d, tag, cls, name = p.name;
+      if (indexOpen(idx) && idx) { d = idx; tag = "Open"; cls = "otm"; }
+      else if (fut) { d = fut; tag = "Futures"; cls = "near"; name = p.futName; }
+      else if (idx) { d = idx; tag = "Closed"; cls = "done"; }
+      if (!d && !fund) return;
+      h += '<div class="card">' + (d ? line(d, name, '<span class="tag ' + cls + '">' + tag + "</span>", true) : "") +
+           (fund ? '<div style="border-top:1px solid var(--line);margin:10px 0 8px"></div>' + line(fund, p.fundName, "", false) : "") + "</div>";
+    });
+    h += '<p class="muted small center">OPEN = market hours (9:30 AM to 4 PM New York time). Otherwise the futures show. ATH = all-time high.</p>';
+    h += '<div class="actions"><button class="btn primary" data-act="mkt-refresh">Refresh</button></div>';
+    h += '<p class="muted small center">Updated ' + esc(timeOf(new Date(mkt.got || mkt.at * 1000).toISOString())) + ".</p>";
+    return h;
   }
 
   function stockPrices() {
@@ -818,7 +900,8 @@
     if (settings.terms !== TERMS_VERSION) { app.innerHTML = termsScreen(); return; }
     if (ui.locked && settings.lock) { app.innerHTML = lockScreen(); return; }
     var v = view(), body;
-    if (!v && ui.tab === "more") body = moreScreen();
+    if (ui.tab === "markets") body = marketsScreen();   // needs no trades
+    else if (!v && ui.tab === "more") body = moreScreen();
     else if (!v) body = header("OptionIQ", "") + '<p class="muted center">' + (ui.busy || "Choose where your OptionIQ data is to get started.") + "</p>" +
       (ui.busy ? "" : '<div class="actions"><button class="btn primary" data-act="tab" data-v="more">Choose my data</button></div>');
     else body = ui.tab === "trades" ? tradesScreen(v) : ui.tab === "holdings" ? holdingsScreen(v) : ui.tab === "watch" ? watchScreen(v) : ui.tab === "more" ? moreScreen() : homeScreen(v);
@@ -826,7 +909,7 @@
     var problem = ui.problem === "signin" ? '<button class="notice" data-act="signin">⚠️ OneDrive has signed you out' +
         (unsentN ? ", so " + unsentN + " change" + (unsentN > 1 ? "s" : "") + " can't be sent to your computer" : "") + ". Tap here to sign in again.</button>"
       : ui.problem ? '<div class="notice">' + esc(ui.problem) + "</div>" : "";
-    var tabs = [["home", "Home"], ["trades", "Options"], ["holdings", "Stocks"], ["watch", "Watch"], ["more", "More"]];
+    var tabs = [["home", "Home"], ["trades", "Options"], ["holdings", "Stocks"], ["watch", "Watch"], ["markets", "Markets"], ["more", "More"]];
     app.innerHTML = '<main>' + problem + (ui.busy ? '<div class="busy">' + esc(ui.busy) + "</div>" : "") + body +
       '<footer>© 2026 Quantum Nexus LLC. All rights reserved.</footer></main>' +
       // + logs a trade on Home and Options, adds a stock on Watch; not shown elsewhere.
@@ -861,6 +944,7 @@
       case "cp": settings.cp = val === "C" || val === "P" ? val : ""; saveState(); render(); break;
       case "days": settings.days = parseInt(val, 10) || 0; ui.daysTyped = ""; saveState(); render(); break;
       case "prices": refreshPrices(); break;
+      case "mkt-refresh": loadMarkets(true); render(); break;
       case "new": ui.sheet = tradeForm({ account: ui.account !== "All" ? ui.account : (copy.accounts || []).length === 1 ? copy.accounts[0] : "" }, false); render(); break;
       case "watch-add": ui.sheet = watchForm(); render(); break;
       case "open-trade": if (t) { ui.sheet = tradeSheet(t); render(); } break;
