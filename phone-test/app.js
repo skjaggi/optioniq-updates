@@ -249,7 +249,8 @@
   // weekdays with a session today), the futures when the market is closed.
   // From the OptionIQ price server; loaded when Home shows and on Refresh prices.
   var mkt = load("oiq_markets", null), mktBusy = false, mktTried = 0;
-  var MARKET_PAIRS = [{ name: "S&P 500", index: "^GSPC", futures: "ES=F" }, { name: "Nasdaq 100", index: "^NDX", futures: "NQ=F" }];
+  // Nasdaq = the Nasdaq Composite; it has no futures, so the Nasdaq 100 futures show when closed.
+  var MARKET_PAIRS = [{ name: "S&P 500", futName: "S&P 500", index: "^GSPC", futures: "ES=F" }, { name: "Nasdaq", futName: "Nasdaq 100", index: "^IXIC", futures: "NQ=F" }];
   function nyClockOpen() {
     try {
       var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
@@ -281,13 +282,13 @@
     var q = mkt.quotes, h = "";
     var fmt = function (v) { return Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     MARKET_PAIRS.forEach(function (p) {
-      var idx = q[p.index], fut = q[p.futures], d, tag, cls;
+      var idx = q[p.index], fut = q[p.futures], d, tag, cls, name = p.name;
       if (indexOpen(idx) && idx) { d = idx; tag = "Market open"; cls = "otm"; }
-      else if (fut) { d = fut; tag = "Futures"; cls = "near"; }
+      else if (fut) { d = fut; tag = "Futures"; cls = "near"; name = p.futName; }
       else if (idx) { d = idx; tag = "Closed"; cls = "done"; }
       if (!d) return;
       var up = (d.change || 0) >= 0;
-      h += '<div style="flex:1;min-width:0"><div><b>' + esc(p.name) + '</b> <span class="tag ' + cls + '">' + tag + "</span></div>" +
+      h += '<div style="flex:1;min-width:0"><div><b>' + esc(name) + '</b> <span class="tag ' + cls + '">' + tag + "</span></div>" +
            '<div class="big" style="font-size:20px;margin-top:4px">' + fmt(d.price) + "</div>" +
            (d.change != null ? '<div class="' + (up ? "up" : "down") + ' small">' + (up ? "▲ " : "▼ ") + fmt(Math.abs(d.change)) + " (" + Math.abs(d.changePct).toFixed(2) + "%)</div>" : "") + "</div>";
     });

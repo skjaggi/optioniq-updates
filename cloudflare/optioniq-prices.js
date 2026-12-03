@@ -6,7 +6,7 @@
 //   /test                  a few AAPL option prices, to check Yahoo answers
 //   /quotes?c=AAPL|2026-10-23|215|P,KO|2026-11-06|67|P
 //                          price of each contract: ticker|expiry|strike|C or P
-//   /markets               S&P 500 and Nasdaq 100: the indexes (^GSPC, ^NDX)
+//   /markets               S&P 500 and Nasdaq: the indexes (^GSPC, ^IXIC)
 //                          and their futures (ES=F, NQ=F), with today's change
 //
 // It keeps nothing: no trades, accounts or amounts, only the contracts asked
@@ -79,11 +79,11 @@ async function quotes(list) {
   return out;
 }
 
-// S&P 500 and Nasdaq 100, the indexes and their futures. The app shows the
+// S&P 500 and Nasdaq Composite, and the S&P 500 / Nasdaq 100 futures. The app shows the
 // index during market hours and the futures when the market is closed.
 const MARKETS = {
   "^GSPC": { name: "S&P 500", kind: "index" },
-  "^NDX": { name: "Nasdaq 100", kind: "index" },
+  "^IXIC": { name: "Nasdaq", kind: "index" },   // Nasdaq Composite (it has no futures; NQ=F is the Nasdaq 100's)
   "ES=F": { name: "S&P 500", kind: "futures" },
   "NQ=F": { name: "Nasdaq 100", kind: "futures" },
 };
