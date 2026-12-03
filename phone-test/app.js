@@ -252,20 +252,35 @@
   // Nasdaq = the Nasdaq Composite; it has no futures, so the Nasdaq 100 futures show when closed.
   var MARKET_PAIRS = [{ name: "S&P 500", futName: "S&P 500", index: "^GSPC", futures: "ES=F", fund: "SPY", fundName: "S&P 500 (SPY)" },
                       { name: "Nasdaq", futName: "Nasdaq 100", index: "^IXIC", futures: "NQ=F", fund: "QQQ", fundName: "Nasdaq 100 (QQQ)" }];
-  function nyClockOpen() {
-    try {
-      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
-      var g = function (k) { var x = p.filter(function (y) { return y.type === k; })[0]; return x ? x.value : ""; };
-      if (g("weekday") === "Sat" || g("weekday") === "Sun") return false;
-      var m = parseInt(g("hour"), 10) * 60 + parseInt(g("minute"), 10);
-      return m >= 570 && m < 960;
-    } catch (e) { return false; }
+  // Which number to show for an index (Sunil, 2026-12-03):
+  //  "open"    regular session (9:30 AM - 4 PM New York time) running now
+  //  "closed"  the day's close, from 4 PM until the futures' new session at 6 PM,
+  //            and over the weekend until Sunday 6 PM (futures are shut then)
+  //  "futures" 6 PM - 9:30 AM on trading nights (Sunday 6 PM onward), and all day
+  //            on a weekday market holiday (no index session that day)
+  function nyParts(t) {
+    var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(t);
+    var g=function(k){var x=p.filter(function(y){return y.type===k;})[0];return x?x.value:"";}
+    return{wd:g("weekday"),m:(parseInt(g("hour"))%24)*60+parseInt(g("minute")),date:t.toLocaleDateString("en-CA",{timeZone:"America/New_York"})}
   }
-  function indexOpen(q) {
-    if (!nyClockOpen()) return false;
-    if (q && q.sessionStart && q.sessionEnd) { var t = Date.now() / 1000; return t >= q.sessionStart - 60 && t < q.sessionEnd + 60; }
-    return true;
+  function marketMode(idx, now) {
+    now = now || new Date();
+    try{
+      var n=nyParts(now);
+      var weekend=n.wd==="Sat"||n.wd==="Sun";
+      if(n.wd==="Sun"&&n.m>=1080)return"futures";
+      if(weekend)return"closed";
+      if(n.m<570)return"futures";   // overnight, Monday to Friday mornings
+      if(n.m>=1080)return n.wd==="Fri"?"closed":"futures";
+      // 9:30 AM - 6 PM on a weekday. No index trade today = market holiday.
+      var tradedToday=idx&&idx.time&&new Date(idx.time*1000).toLocaleDateString("en-CA",{timeZone:"America/New_York"})===n.date;
+      if(idx&&!tradedToday)return"futures";
+      var t=now.getTime()/1000;
+      if(idx&&idx.sessionEnd&&t>=idx.sessionEnd+60)return"closed";
+      return n.m<960?"open":"closed";
+    }catch(e){return"futures";}
   }
+
   function loadMarkets(force) {
     if (!PRICE_SERVER || mktBusy) return Promise.resolve();
     // At most one try every 2 minutes on its own (render calls this), so a
@@ -312,14 +327,16 @@
     };
     MARKET_PAIRS.forEach(function (p) {
       var idx = q[p.index], fut = q[p.futures], fund = q[p.fund], d, tag, cls, name = p.name;
-      if (indexOpen(idx) && idx) { d = idx; tag = "Open"; cls = "otm"; }
+      var mode = marketMode(idx);
+      if (mode === "open" && idx) { d = idx; tag = "Open"; cls = "otm"; }
+      else if (mode === "closed" && idx) { d = idx; tag = "Closed"; cls = "done"; }
       else if (fut) { d = fut; tag = "Futures"; cls = "near"; name = p.futName; }
       else if (idx) { d = idx; tag = "Closed"; cls = "done"; }
       if (!d && !fund) return;
       h += '<div class="card">' + (d ? line(d, name, '<span class="tag ' + cls + '">' + tag + "</span>", true) : "") +
            (fund ? '<div style="border-top:1px solid var(--line);margin:10px 0 8px"></div>' + line(fund, p.fundName, "", false) : "") + "</div>";
     });
-    h += '<p class="muted small center">OPEN = market hours (9:30 AM to 4 PM New York time). Otherwise the futures show. ATH = all-time high.</p>';
+    h += '<p class="muted small center">Open = market hours (9:30 AM to 4 PM New York time). Closed = the day\'s close, until the futures reopen at 6 PM. ATH = all-time high.</p>';
     h += '<div class="actions"><button class="btn primary" data-act="mkt-refresh">Refresh</button></div>';
     h += '<p class="muted small center">Updated ' + esc(timeOf(new Date(mkt.got || mkt.at * 1000).toISOString())) + ".</p>";
     return h;
