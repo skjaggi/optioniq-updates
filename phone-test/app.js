@@ -197,6 +197,7 @@
   // prices), then live stock prices from Finnhub.
   // Then live option prices from the OptionIQ price server, when there is one.
   function refreshPrices() {
+    loadMarkets(true);
     var go = function () { optionPrices().then(stockPrices); };
     sync().then(go, go);
   }
@@ -241,6 +242,73 @@
       if (got) prices.optAt = new Date().toISOString();
       keep("oiq_prices", prices);
     });
+  }
+
+  // ---- S&P 500 / Nasdaq 100 (Home) -------------------------------------------
+  // The indexes during regular market hours (9:30 AM - 4 PM New York time on
+  // weekdays with a session today), the futures when the market is closed.
+  // From the OptionIQ price server; loaded when Home shows and on Refresh prices.
+  var mkt = load("oiq_markets", null), mktBusy = false, mktTried = 0;
+  // Nasdaq = the Nasdaq Composite; it has no futures, so the Nasdaq 100 futures show when closed.
+  var MARKET_PAIRS = [{ name: "S&P 500", futName: "S&P 500", index: "^GSPC", futures: "ES=F" }, { name: "Nasdaq", futName: "Nasdaq 100", index: "^IXIC", futures: "NQ=F" }];
+  function nyClockOpen() {
+    try {
+      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+      var g = function (k) { var x = p.filter(function (y) { return y.type === k; })[0]; return x ? x.value : ""; };
+      if (g("weekday") === "Sat" || g("weekday") === "Sun") return false;
+      var m = parseInt(g("hour"), 10) * 60 + parseInt(g("minute"), 10);
+      return m >= 570 && m < 960;
+    } catch (e) { return false; }
+  }
+  function indexOpen(q) {
+    if (!nyClockOpen()) return false;
+    if (q && q.sessionStart && q.sessionEnd) { var t = Date.now() / 1000; return t >= q.sessionStart - 60 && t < q.sessionEnd + 60; }
+    return true;
+  }
+  function loadMarkets(force) {
+    if (!PRICE_SERVER || mktBusy) return Promise.resolve();
+    // At most one try every 2 minutes on its own (render calls this), so a
+    // failed answer can't start a loop.
+    if (!force && Date.now() - mktTried < 120000) return Promise.resolve();
+    mktBusy = true; mktTried = Date.now();
+    return fetch(PRICE_SERVER + "/markets", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok && j.quotes) { j.got = Date.now(); mkt = j; keep("oiq_markets", mkt); ratchetAth(j.quotes); }
+    }).catch(function () { /* keep the last numbers */ }).then(function () {
+      mktBusy = false; if (ui.tab === "home") render();
+    });
+  }
+  // All-time high per symbol: starts from the past year's highest high and only moves up.
+  var mktAth = load("oiq_market_ath", {});
+  Object.keys(mktAth).forEach(function (k) { if (!mktAth[k] || !mktAth[k].y) delete mktAth[k]; });   // only ATHs that started from a year of highs
+  function ratchetAth(quotes) {
+    var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }), changed = false;
+    Object.keys(quotes).forEach(function (sym) {
+      var q = quotes[sym], best = null, date = null;
+      if (!(q.yearHigh > 0) && !mktAth[sym]) return;   // no year of highs yet: show no ATH rather than a wrong one
+      if (q.yearHigh > 0) { best = q.yearHigh; date = q.yearHighDate || today; }
+      [q.dayHigh, q.price].forEach(function (v) { if (v > 0 && (best === null || v > best)) { best = v; date = today; } });
+      if (best !== null && (!mktAth[sym] || best > mktAth[sym].price)) { mktAth[sym] = { price: best, date: date, y: true }; changed = true; }
+    });
+    if (changed) keep("oiq_market_ath", mktAth);
+  }
+  function marketsCard() {
+    if (!mkt || !mkt.quotes) return "";
+    var q = mkt.quotes, h = "";
+    var fmt = function (v) { return Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    MARKET_PAIRS.forEach(function (p) {
+      var idx = q[p.index], fut = q[p.futures], d, tag, cls, name = p.name;
+      if (indexOpen(idx) && idx) { d = idx; tag = "Market open"; cls = "otm"; }
+      else if (fut) { d = fut; tag = "Futures"; cls = "near"; name = p.futName; }
+      else if (idx) { d = idx; tag = "Closed"; cls = "done"; }
+      if (!d) return;
+      var up = (d.change || 0) >= 0, a = mktAth[d.symbol || (d === idx ? p.index : p.futures)], athLine = "";
+      if (a) { var pc = (d.price - a.price) / a.price * 100; athLine = '<div class="small" style="color:var(--amber)">ATH ' + fmt(a.price) + ' <span class="' + (pc >= 0 ? "up" : "down") + '">(' + (pc >= 0 ? "+" : "") + pc.toFixed(2) + "%)</span></div>"; }
+      h += '<div style="flex:1;min-width:0"><div><b>' + esc(name) + '</b> <span class="tag ' + cls + '">' + tag + "</span></div>" +
+           '<div class="big" style="font-size:20px;margin-top:4px">' + fmt(d.price) + "</div>" +
+           (d.change != null ? '<div class="' + (up ? "up" : "down") + ' small">' + (up ? "▲ " : "▼ ") + fmt(Math.abs(d.change)) + " (" + Math.abs(d.changePct).toFixed(2) + "%)</div>" : "") + athLine + "</div>";
+    });
+    if (!h) return "";
+    return '<div class="card"><div style="display:flex;gap:12px">' + h + '</div><div class="muted small" style="margin-top:6px">Updated ' + esc(timeOf(new Date(mkt.got || mkt.at * 1000).toISOString())) + "</div></div>";
   }
 
   function stockPrices() {
@@ -389,6 +457,7 @@
     var soon = open.filter(function (t) { var d = daysUntil(t.expDate); return d >= 0 && d <= 2; });
     var accts = (copy.accounts || []).length;
     var h = header("OptionIQ", copy.sample ? "Sample data, not your trades" : "Prices as of " + esc(timeOf(prices.at || copy.writtenAt)));
+    h += marketsCard(); loadMarkets(false);
     h += accountChips(v);
     if (soon.length) h += '<button class="card banner" data-act="tab" data-v="trades"><b>' + soon.length + " trade" + (soon.length > 1 ? "s" : "") + " expire" + (soon.length > 1 ? "" : "s") + " within 2 days</b></button>";
     var hit = open.filter(atTarget).length;
