@@ -8,6 +8,7 @@
 //                          price of each contract: ticker|expiry|strike|C or P
 //   /markets               S&P 500 and Nasdaq: the indexes (^GSPC, ^IXIC)
 //                          and their futures (ES=F, NQ=F), with today's change
+//                          and the past year's highest high (for the ATH)
 //
 // It keeps nothing: no trades, accounts or amounts, only the contracts asked
 // about in each request. © Quantum Nexus LLC.
@@ -88,15 +89,32 @@ const MARKETS = {
   "NQ=F": { name: "Nasdaq 100", kind: "futures" },
 };
 
-async function chartMeta(sym) {
-  const url = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?range=1d&interval=1h";
+async function chartJson(sym, range, interval) {
+  const url = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?range=" + range + "&interval=" + interval;
   let r = await fetch(url, { headers: { "User-Agent": UA } });
   if (r.status === 401 || r.status === 403 || r.status === 429) {   // Yahoo wants a cookie: sign in and try once more
     const s = await yahooSession(true);
     r = await fetch(url + "&crumb=" + encodeURIComponent(s.crumb), { headers: { "User-Agent": UA, Cookie: s.cookie } });
   }
   if (!r.ok) throw new Error("Yahoo answered " + r.status);
-  const j = await r.json();
+  return r.json();
+}
+
+// Highest daily high of the past year, with its New York date.
+async function yearHigh(sym) {
+  const j = await chartJson(sym, "1y", "1d");
+  const res = j && j.chart && j.chart.result && j.chart.result[0];
+  const ts = (res && res.timestamp) || [];
+  const hs = (res && res.indicators && res.indicators.quote && res.indicators.quote[0] && res.indicators.quote[0].high) || [];
+  let best = null, when = null;
+  ts.forEach((t, i) => { const h = num(hs[i]); if (h != null && (best == null || h > best)) { best = h; when = t; } });
+  if (best == null) return {};
+  const off = (res.meta && res.meta.gmtoffset) || 0;
+  return { yearHigh: best, yearHighDate: new Date((when + off) * 1000).toISOString().slice(0, 10) };
+}
+
+async function chartMeta(sym) {
+  const [j, yh] = await Promise.all([chartJson(sym, "1d", "1h"), yearHigh(sym).catch(() => ({}))]);
   const m = j && j.chart && j.chart.result && j.chart.result[0] && j.chart.result[0].meta;
   const price = m && num(m.regularMarketPrice);
   if (price == null) throw new Error("no price");
@@ -109,6 +127,9 @@ async function chartMeta(sym) {
     time: m.regularMarketTime || null,
     sessionStart: reg.start || null,
     sessionEnd: reg.end || null,
+    dayHigh: num(m.regularMarketDayHigh),
+    yearHigh: yh.yearHigh || null,
+    yearHighDate: yh.yearHighDate || null,
   };
 }
 

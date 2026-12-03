@@ -272,10 +272,22 @@
     if (!force && Date.now() - mktTried < 120000) return Promise.resolve();
     mktBusy = true; mktTried = Date.now();
     return fetch(PRICE_SERVER + "/markets", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && j.ok && j.quotes) { j.got = Date.now(); mkt = j; keep("oiq_markets", mkt); }
+      if (j && j.ok && j.quotes) { j.got = Date.now(); mkt = j; keep("oiq_markets", mkt); ratchetAth(j.quotes); }
     }).catch(function () { /* keep the last numbers */ }).then(function () {
       mktBusy = false; if (ui.tab === "home") render();
     });
+  }
+  // All-time high per symbol: starts from the past year's highest high and only moves up.
+  var mktAth = load("oiq_market_ath", {});
+  function ratchetAth(quotes) {
+    var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }), changed = false;
+    Object.keys(quotes).forEach(function (sym) {
+      var q = quotes[sym], best = null, date = null;
+      if (q.yearHigh > 0) { best = q.yearHigh; date = q.yearHighDate || today; }
+      [q.dayHigh, q.price].forEach(function (v) { if (v > 0 && (best === null || v > best)) { best = v; date = today; } });
+      if (best !== null && (!mktAth[sym] || best > mktAth[sym].price)) { mktAth[sym] = { price: best, date: date }; changed = true; }
+    });
+    if (changed) keep("oiq_market_ath", mktAth);
   }
   function marketsCard() {
     if (!mkt || !mkt.quotes) return "";
@@ -287,10 +299,11 @@
       else if (fut) { d = fut; tag = "Futures"; cls = "near"; name = p.futName; }
       else if (idx) { d = idx; tag = "Closed"; cls = "done"; }
       if (!d) return;
-      var up = (d.change || 0) >= 0;
+      var up = (d.change || 0) >= 0, a = mktAth[d.symbol || (d === idx ? p.index : p.futures)], athLine = "";
+      if (a) { var pc = (d.price - a.price) / a.price * 100; athLine = '<div class="small" style="color:var(--amber)">ATH ' + fmt(a.price) + ' <span class="' + (pc >= 0 ? "up" : "down") + '">(' + (pc >= 0 ? "+" : "") + pc.toFixed(2) + "%)</span></div>"; }
       h += '<div style="flex:1;min-width:0"><div><b>' + esc(name) + '</b> <span class="tag ' + cls + '">' + tag + "</span></div>" +
            '<div class="big" style="font-size:20px;margin-top:4px">' + fmt(d.price) + "</div>" +
-           (d.change != null ? '<div class="' + (up ? "up" : "down") + ' small">' + (up ? "▲ " : "▼ ") + fmt(Math.abs(d.change)) + " (" + Math.abs(d.changePct).toFixed(2) + "%)</div>" : "") + "</div>";
+           (d.change != null ? '<div class="' + (up ? "up" : "down") + ' small">' + (up ? "▲ " : "▼ ") + fmt(Math.abs(d.change)) + " (" + Math.abs(d.changePct).toFixed(2) + "%)</div>" : "") + athLine + "</div>";
     });
     if (!h) return "";
     return '<div class="card"><div style="display:flex;gap:12px">' + h + '</div><div class="muted small" style="margin-top:6px">Updated ' + esc(timeOf(new Date(mkt.got || mkt.at * 1000).toISOString())) + "</div></div>";
