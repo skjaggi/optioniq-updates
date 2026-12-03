@@ -8,7 +8,8 @@
 //                          price of each contract: ticker|expiry|strike|C or P
 //   /markets               S&P 500 and Nasdaq: the indexes (^GSPC, ^IXIC)
 //                          and their futures (ES=F, NQ=F), with today's change
-//                          and the past year's highest high (for the ATH)
+//                          and the past year's highest high (for the ATH),
+//                          plus the funds SPY and QQQ
 //
 // It keeps nothing: no trades, accounts or amounts, only the contracts asked
 // about in each request. © Quantum Nexus LLC.
@@ -87,6 +88,8 @@ const MARKETS = {
   "^IXIC": { name: "Nasdaq", kind: "index" },   // Nasdaq Composite (it has no futures; NQ=F is the Nasdaq 100's)
   "ES=F": { name: "S&P 500", kind: "futures" },
   "NQ=F": { name: "Nasdaq 100", kind: "futures" },
+  "SPY": { name: "S&P 500 (SPY)", kind: "fund" },    // the funds that follow them (phone Markets tab)
+  "QQQ": { name: "Nasdaq 100 (QQQ)", kind: "fund" },
 };
 
 async function chartJson(sym, range, interval) {
