@@ -1,8 +1,12 @@
 {
- "version": "1.16.1",
- "date": "2026-12-03",
- "notes": "What's new in 1.16.1:\n• After the 4 PM close, the S&P 500 and Nasdaq now keep showing the day's closing numbers with a grey CLOSED tag until 6 PM New York time, when the futures start their new night session\n• Over the weekend they show Friday's close until the futures reopen on Sunday at 6 PM",
+ "version": "1.17",
+ "date": "2026-12-04",
+ "notes": "What's new in 1.17:\n• 📁 Data & Files → 🌐 Get my files from Fidelity opens Fidelity in its own OptionIQ window. Sign in there as usual (you type your password; OptionIQ never sees it), press Download on the Positions page, then on the Activity page that opens next. The files are saved in My Data › Broker files, the Fidelity window closes, and OptionIQ opens them for you\n• Fidelity accounts now match your OptionIQ accounts by the last 4 digits of the account number (for example ••3118 goes to \"3118 Old IRA\"), even after you rename an account\n• Positions check: stocks holding shares from assigned puts keep their cost (the strike price). For other stocks, Fidelity's cost is ticked to copy, since a gap there is usually a typing slip",
  "history": [
+  {
+   "version": "1.17",
+   "notes": "What's new in 1.17:\n• 📁 Data & Files → 🌐 Get my files from Fidelity opens Fidelity in its own OptionIQ window. Sign in there as usual (you type your password; OptionIQ never sees it), press Download on the Positions page, then on the Activity page that opens next. The files are saved in My Data › Broker files, the Fidelity window closes, and OptionIQ opens them for you\n• Fidelity accounts now match your OptionIQ accounts by the last 4 digits of the account number (for example ••3118 goes to \"3118 Old IRA\"), even after you rename an account\n• Positions check: stocks holding shares from assigned puts keep their cost (the strike price). For other stocks, Fidelity's cost is ticked to copy, since a gap there is usually a typing slip"
+  },
   {
    "version": "1.16.1",
    "notes": "What's new in 1.16.1:\n• After the 4 PM close, the S&P 500 and Nasdaq now keep showing the day's closing numbers with a grey CLOSED tag until 6 PM New York time, when the futures start their new night session\n• Over the weekend they show Friday's close until the futures reopen on Sunday at 6 PM"
@@ -102,10 +106,10 @@
  ],
  "windows": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-  "sha256": "5c229684794c737112ea3ada9c111e3668aa67454065d103fed2449c3c0ea48d"
+  "sha256": "a2a8c6570eec35115a76d736cfcd94f8ad3dd02a284edf3f94d6a5d1fab871b6"
  },
  "mac": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-  "sha256": "a1240aa5374565ce247e522ecff57381ce0cb11e324d229172467568ca12528c"
+  "sha256": "1329d040a73bd5d46942255eefc98724a22fdcc8485c3c82911b414843022a13"
  }
 }
