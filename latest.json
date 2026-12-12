@@ -1,8 +1,12 @@
 {
- "version": "1.18.1",
+ "version": "1.19",
  "date": "2026-12-12",
- "notes": "What's new in 1.18.1:\n• 📞 Covered Call Table: click any column heading to sort the lines by it, and click again to flip the order. The % columns sort by the premium for all of that line's free contracts",
+ "notes": "What's new in 1.19:\n• 🧮 What-if plan on 📞 Covered Call Table: click a premium (or drag down a column to pick several stocks) to plan a covered call. One pick per stock. The What-if pick column shows each pick, with a Contracts box to sell fewer, and a + New Trade button to open the trade\n• The table's top row adds up your picks: premium collected, cost basis, value, if called away, gains and return\n• Clear picks removes the whole plan. The plan is kept until you clear it",
  "history": [
+  {
+   "version": "1.19",
+   "notes": "What's new in 1.19:\n• 🧮 What-if plan on 📞 Covered Call Table: click a premium (or drag down a column to pick several stocks) to plan a covered call. One pick per stock. The What-if pick column shows each pick, with a Contracts box to sell fewer, and a + New Trade button to open the trade\n• The table's top row adds up your picks: premium collected, cost basis, value, if called away, gains and return\n• Clear picks removes the whole plan. The plan is kept until you clear it"
+  },
   {
    "version": "1.18.1",
    "notes": "What's new in 1.18.1:\n• 📞 Covered Call Table: click any column heading to sort the lines by it, and click again to flip the order. The % columns sort by the premium for all of that line's free contracts"
@@ -114,10 +118,10 @@
  ],
  "windows": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-  "sha256": "773acebe00b10399daf2b090bc4cfd345ee7c79796840fa8ed58a8dcb9393f53"
+  "sha256": "2bcddd1a1b0e6a35ca92fdbea337f876e578495ace352bef37329be70f368ccc"
  },
  "mac": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-  "sha256": "b0294b54d11c06c2a400567b72deab9e2937ae6d78fd87d7f400b620b7b2bb97"
+  "sha256": "5c51ca4b28111bb61fa1dea9b6d6f02a46888bb58941e1595832d035c87493b7"
  }
 }
