@@ -1,8 +1,12 @@
 {
- "version": "1.18",
+ "version": "1.18.1",
  "date": "2026-12-12",
- "notes": "What's new in 1.18:\n• New 📞 Covered Call Table (🔍 Find Trades menu, or the orange button on the 🏦 Stocks tab): every stock where you have 100 or more shares without a covered call, one line per account. Columns show the call at the first strike at or above +5%, +10%, +15% and +20% of today's price\n• Pick an expiry at the top (every Friday out to 45 days) and the table changes at once. Each premium is the middle of bid and ask per share, with the total for all your free contracts under it. Click a premium to open ➕ New Trade already filled in\n• A Totals line at the top adds up cost basis, current value, premium, what the shares would sell for if called away, and the gain if called. It stays in view as you scroll\n• 🏦 Stocks tab: a tick box in the top-left heading selects every holding shown, and a stock held in several lots has a box that selects all its lots\n• Deleting trades or holdings, one or many, now asks twice before anything is removed",
+ "notes": "What's new in 1.18.1:\n• 📞 Covered Call Table: click any column heading to sort the lines by it, and click again to flip the order. The % columns sort by the premium for all of that line's free contracts",
  "history": [
+  {
+   "version": "1.18.1",
+   "notes": "What's new in 1.18.1:\n• 📞 Covered Call Table: click any column heading to sort the lines by it, and click again to flip the order. The % columns sort by the premium for all of that line's free contracts"
+  },
   {
    "version": "1.18",
    "notes": "What's new in 1.18:\n• New 📞 Covered Call Table (🔍 Find Trades menu, or the orange button on the 🏦 Stocks tab): every stock where you have 100 or more shares without a covered call, one line per account. Columns show the call at the first strike at or above +5%, +10%, +15% and +20% of today's price\n• Pick an expiry at the top (every Friday out to 45 days) and the table changes at once. Each premium is the middle of bid and ask per share, with the total for all your free contracts under it. Click a premium to open ➕ New Trade already filled in\n• A Totals line at the top adds up cost basis, current value, premium, what the shares would sell for if called away, and the gain if called. It stays in view as you scroll\n• 🏦 Stocks tab: a tick box in the top-left heading selects every holding shown, and a stock held in several lots has a box that selects all its lots\n• Deleting trades or holdings, one or many, now asks twice before anything is removed"
@@ -110,10 +114,10 @@
  ],
  "windows": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-  "sha256": "1fe54e25997def529126fc19bf317e6edda64a445f416c397220b888952cee38"
+  "sha256": "773acebe00b10399daf2b090bc4cfd345ee7c79796840fa8ed58a8dcb9393f53"
  },
  "mac": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-  "sha256": "4ec4a80d560946e023f8a6b0329adc526e68f70db46cd29ffb1cab692618265c"
+  "sha256": "b0294b54d11c06c2a400567b72deab9e2937ae6d78fd87d7f400b620b7b2bb97"
  }
 }
