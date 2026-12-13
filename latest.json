@@ -1,8 +1,12 @@
 {
- "version": "1.19",
+ "version": "1.20",
  "date": "2026-12-12",
- "notes": "What's new in 1.19:\n• 🧮 What-if plan on 📞 Covered Call Table: click a premium (or drag down a column to pick several stocks) to plan a covered call. One pick per stock. The What-if pick column shows each pick, with a Contracts box to sell fewer, and a + New Trade button to open the trade\n• The table's top row adds up your picks: premium collected, cost basis, value, if called away, gains and return\n• Clear picks removes the whole plan. The plan is kept until you clear it",
+ "notes": "What's new in 1.20:\n• 📖 User manual in ⚙ Settings: opens the newest user manual (a PDF). It downloads the latest copy when there is one, and opens your saved copy when you are offline\n• The user manual has fresh pictures of every screen, and the Covered Call Table chapter now explains the What-if picks",
  "history": [
+  {
+   "version": "1.20",
+   "notes": "What's new in 1.20:\n• 📖 User manual in ⚙ Settings: opens the newest user manual (a PDF). It downloads the latest copy when there is one, and opens your saved copy when you are offline\n• The user manual has fresh pictures of every screen, and the Covered Call Table chapter now explains the What-if picks"
+  },
   {
    "version": "1.19",
    "notes": "What's new in 1.19:\n• 🧮 What-if plan on 📞 Covered Call Table: click a premium (or drag down a column to pick several stocks) to plan a covered call. One pick per stock. The What-if pick column shows each pick, with a Contracts box to sell fewer, and a + New Trade button to open the trade\n• The table's top row adds up your picks: premium collected, cost basis, value, if called away, gains and return\n• Clear picks removes the whole plan. The plan is kept until you clear it"
@@ -118,10 +122,10 @@
  ],
  "windows": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-  "sha256": "2bcddd1a1b0e6a35ca92fdbea337f876e578495ace352bef37329be70f368ccc"
+  "sha256": "584d2029567d74fb253345fb2bd614f76bca8e795c58b10309dbfb66398d8861"
  },
  "mac": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-  "sha256": "5c51ca4b28111bb61fa1dea9b6d6f02a46888bb58941e1595832d035c87493b7"
+  "sha256": "abac8c3d9fb74f12cdf6efab2a82b40f0abe253dd45ebc2f855f2eb586c98d23"
  }
 }
