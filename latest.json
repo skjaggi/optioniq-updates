@@ -1,8 +1,12 @@
 {
- "version": "1.20",
- "date": "2026-12-12",
- "notes": "What's new in 1.20:\n• 📖 User manual in ⚙ Settings: opens the newest user manual (a PDF). It downloads the latest copy when there is one, and opens your saved copy when you are offline\n• The user manual has fresh pictures of every screen, and the Covered Call Table chapter now explains the What-if picks",
+ "version": "1.21",
+ "date": "2026-12-15",
+ "notes": "What's new in 1.21:\n• 📞 Covered Call Table: each stock now shows today's change from the last close, with a green ▲ or red ▼ in dollars and percent, next to its price. Press ↻ Get fresh prices to update it\n• The screener service is updated too, so restart OptionIQ once after this update",
  "history": [
+  {
+   "version": "1.21",
+   "notes": "What's new in 1.21:\n• 📞 Covered Call Table: each stock now shows today's change from the last close, with a green ▲ or red ▼ in dollars and percent, next to its price. Press ↻ Get fresh prices to update it\n• The screener service is updated too, so restart OptionIQ once after this update"
+  },
   {
    "version": "1.20",
    "notes": "What's new in 1.20:\n• 📖 User manual in ⚙ Settings: opens the newest user manual (a PDF). It downloads the latest copy when there is one, and opens your saved copy when you are offline\n• The user manual has fresh pictures of every screen, and the Covered Call Table chapter now explains the What-if picks"
@@ -122,10 +126,10 @@
  ],
  "windows": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-  "sha256": "584d2029567d74fb253345fb2bd614f76bca8e795c58b10309dbfb66398d8861"
+  "sha256": "fade83f2e587ce4e7d9ddb0ad6bb85b428fcbcfb1c0ed2f505f10838f33616d9"
  },
  "mac": {
   "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-  "sha256": "abac8c3d9fb74f12cdf6efab2a82b40f0abe253dd45ebc2f855f2eb586c98d23"
+  "sha256": "e3c6cc15743967a913318e28e369f534fc86293cd032903d197ae7605b9d694a"
  }
 }
