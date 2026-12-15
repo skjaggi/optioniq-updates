@@ -1,135 +1,139 @@
 {
- "version": "1.21",
- "date": "2026-12-15",
- "notes": "What's new in 1.21:\n• 📞 Covered Call Table: each stock now shows today's change from the last close, with a green ▲ or red ▼ in dollars and percent, next to its price. Press ↻ Get fresh prices to update it\n• The screener service is updated too, so restart OptionIQ once after this update",
- "history": [
-  {
-   "version": "1.21",
-   "notes": "What's new in 1.21:\n• 📞 Covered Call Table: each stock now shows today's change from the last close, with a green ▲ or red ▼ in dollars and percent, next to its price. Press ↻ Get fresh prices to update it\n• The screener service is updated too, so restart OptionIQ once after this update"
+  "version": "1.22",
+  "date": "2026-12-15",
+  "notes": "What's new in 1.22:\n• Covered Call Table: the picks summary, the Totals picks line and the table summary now count only the accounts you tick on the account tabs\n• What-if picks: the Totals row lists how many picks are on each expiry date, and dates with no picks are hidden\n• The screener service is unchanged, so no restart step is needed beyond the usual one",
+  "history": [
+    {
+      "version": "1.22",
+      "notes": "What's new in 1.22:\n• Covered Call Table: the picks summary, the Totals picks line and the table summary now count only the accounts you tick on the account tabs\n• What-if picks: the Totals row lists how many picks are on each expiry date, and dates with no picks are hidden\n• The screener service is unchanged, so no restart step is needed beyond the usual one"
+    },
+    {
+      "version": "1.21",
+      "notes": "What's new in 1.21:\n• 📞 Covered Call Table: each stock now shows today's change from the last close, with a green ▲ or red ▼ in dollars and percent, next to its price. Press ↻ Get fresh prices to update it\n• The screener service is updated too, so restart OptionIQ once after this update"
+    },
+    {
+      "version": "1.20",
+      "notes": "What's new in 1.20:\n• 📖 User manual in ⚙ Settings: opens the newest user manual (a PDF). It downloads the latest copy when there is one, and opens your saved copy when you are offline\n• The user manual has fresh pictures of every screen, and the Covered Call Table chapter now explains the What-if picks"
+    },
+    {
+      "version": "1.19",
+      "notes": "What's new in 1.19:\n• 🧮 What-if plan on 📞 Covered Call Table: click a premium (or drag down a column to pick several stocks) to plan a covered call. One pick per stock. The What-if pick column shows each pick, with a Contracts box to sell fewer, and a + New Trade button to open the trade\n• The table's top row adds up your picks: premium collected, cost basis, value, if called away, gains and return\n• Clear picks removes the whole plan. The plan is kept until you clear it"
+    },
+    {
+      "version": "1.18.1",
+      "notes": "What's new in 1.18.1:\n• 📞 Covered Call Table: click any column heading to sort the lines by it, and click again to flip the order. The % columns sort by the premium for all of that line's free contracts"
+    },
+    {
+      "version": "1.18",
+      "notes": "What's new in 1.18:\n• New 📞 Covered Call Table (🔍 Find Trades menu, or the orange button on the 🏦 Stocks tab): every stock where you have 100 or more shares without a covered call, one line per account. Columns show the call at the first strike at or above +5%, +10%, +15% and +20% of today's price\n• Pick an expiry at the top (every Friday out to 45 days) and the table changes at once. Each premium is the middle of bid and ask per share, with the total for all your free contracts under it. Click a premium to open ➕ New Trade already filled in\n• A Totals line at the top adds up cost basis, current value, premium, what the shares would sell for if called away, and the gain if called. It stays in view as you scroll\n• 🏦 Stocks tab: a tick box in the top-left heading selects every holding shown, and a stock held in several lots has a box that selects all its lots\n• Deleting trades or holdings, one or many, now asks twice before anything is removed"
+    },
+    {
+      "version": "1.17",
+      "notes": "What's new in 1.17:\n• 📁 Data & Files → 🌐 Get my files from Fidelity opens Fidelity in its own OptionIQ window. Sign in there as usual (you type your password; OptionIQ never sees it), press Download on the Positions page, then on the Activity page that opens next. The files are saved in My Data › Broker files, the Fidelity window closes, and OptionIQ opens them for you\n• Fidelity accounts now match your OptionIQ accounts by the last 4 digits of the account number (for example ••1234 goes to \"1234 Old IRA\"), even after you rename an account\n• Positions check: stocks holding shares from assigned puts keep their cost (the strike price). For other stocks, Fidelity's cost is ticked to copy, since a gap there is usually a typing slip"
+    },
+    {
+      "version": "1.16.1",
+      "notes": "What's new in 1.16.1:\n• After the 4 PM close, the S&P 500 and Nasdaq now keep showing the day's closing numbers with a grey CLOSED tag until 6 PM New York time, when the futures start their new night session\n• Over the weekend they show Friday's close until the futures reopen on Sunday at 6 PM"
+    },
+    {
+      "version": "1.16",
+      "notes": "What's new in 1.16:\n• New line at the top right: the S&P 500 and the Nasdaq themselves. During market hours (9:30 AM to 4 PM New York time) they show the real indexes with a green OPEN tag; when the market is closed they switch to the futures (S&P 500 and Nasdaq 100 futures) with an amber FUTURES tag\n• Each shows today's change in points and %, and its all-time high (ATH) with how far below it the price is now\n• The S&P 500 sits right above SPY and the Nasdaq right above QQQ. The numbers refresh every 2 minutes and need no price key"
+    },
+    {
+      "version": "1.15.3",
+      "notes": "What's new in 1.15.3:\n• The all-time high (ATH) shown next to S&P 500 (SPY) and Nasdaq 100 (QQQ) is now correct. Before, OptionIQ only counted days it was open, so it missed the Oct 6 record. Now each 🔄 Update Prices looks back over the past year and keeps the real highest price and its date"
+    },
+    {
+      "version": "1.15.2",
+      "notes": "What's new in 1.15.2:\n• 🏦 Stocks: ⚙ Filters has new choices: Shares (at least or at most a number, for example at least 100), Market Value (at least or at most a dollar amount), Gain or Loss (winners, losers, or up or down at least a % you type), Calls on it (has an open call or no open call), and Held (a year or less, or more than a year)\n• Status names are clearer: \"All (holding and sold)\" and \"Holding (not sold)\"\n• Total Value and Filtered Net Gain/Loss add up only the stocks the filters leave showing"
+    },
+    {
+      "version": "1.15.1",
+      "notes": "What's new in 1.15.1:\n• 🏦 Stocks: next to Filtered Net Gain/Loss you now see Total Value, what the stocks shown are worth today (shares × current price). It follows your search and filters, so pick one account or one stock to see its value and its gain or loss side by side"
+    },
+    {
+      "version": "1.15",
+      "notes": "What's new in 1.15:\n• 🏦 Stocks: a new 📞 Sell Call button on each stock where you hold 100 or more shares without a call on them. It opens ➕ New Trade already filled in as a covered call (account, ticker, price, Call, Sell, Open, and how many contracts your free shares cover). Just add the strike, expiry and premium\n• Stocks whose shares all have an open call show ✔ Covered instead, and it can't be clicked\n• If you type more contracts than your free shares cover, the window warns you in red"
+    },
+    {
+      "version": "1.14",
+      "notes": "What's new in 1.14:\n• The S&P 500 (SPY) and Nasdaq 100 (QQQ) names at the top right now open that fund's chart on Yahoo Finance\n• 🔬 Stock Analysis has a new switch: ⭐ My watchlist, or ✏ Tickers I type. Type any tickers with commas or semicolons between them (for example AAPL, MSFT; NVDA) and get BUY / HOLD / TRIM for each. Your watchlist results are kept separately\n• New columns on Stock Analysis: Buy near, Take profit and Stop below, with how far each is from today's price. Point at a figure to see where it comes from. They are guides from past prices, not advice"
+    },
+    {
+      "version": "1.13.1",
+      "notes": "What's new in 1.13.1:\n• Fixes changes made on the phone sometimes not reaching the computer. When OneDrive was still bringing a phone change down, OptionIQ set it aside instead of applying it. It now waits and tries again each minute\n• Closing only some of the contracts of a trade on the phone now works on the computer too"
+    },
+    {
+      "version": "1.13",
+      "notes": "What's new in 1.13:\n• New 🧭 Portfolio Review (🔬 Stock Research menu): one click looks at all your stocks and open options and gives each a suggestion (Buy more, Hold, Reduce, Sell; Take profit, Let expire, Close, Roll...) with the reason\n• A to-do list, most urgent first, with Done? ticks that are remembered\n• Cash-secured put ideas for the stocks in your Stock Analysis: strike, expiry, premium, and a cash box that adds up what you'd use\n• You can change any suggestion, and set your profit target and limits in ⚙\n• 📊 Export to Excel saves the review in My Data → Portfolio Reviews\n• Suggestions are rules-based ideas, not financial advice"
+    },
+    {
+      "version": "1.12.2",
+      "notes": "What's new in 1.12.2:\n• 📈 Stocks: the Call Premium column now counts every call you sold on a stock since the oldest shares you still hold. Calls sold before a later put assignment were left out before\n• Stocks you bought yourself (not from an assigned put) now show their call premium too, once you hold 100 or more shares"
+    },
+    {
+      "version": "1.12.1",
+      "notes": "What's new in 1.12.1:\n• On 📋 Options, the box \"Open Positions Net P&L\" is now called \"Premium Collected for Open Positions\" (it always showed the premium on your open trades)\n• Under it, two new lines from today's option prices: \"Cost to close now\" (what buying back everything would cost, with the $0.67 fee) and \"If closed now\" (what you would keep). Any option without a price yet is named, so the numbers add up\n• The phone app's Home box shows the same"
+    },
+    {
+      "version": "1.12",
+      "notes": "What's new in 1.12:\n• Close or roll just some of a trade's contracts: the Close window has a new \"Contracts to close\" box. For example, roll 1 of 2 puts; the other stays open as its own trade (on the phone too)\n• ✂ Split: the new ✂ button next to Close turns one trade into two, so each part can be rolled, closed or assigned on its own\n• Saving no longer fails with \"Access is denied\" when OneDrive or another sync program is busy with your data file"
+    },
+    {
+      "version": "1.11",
+      "notes": "What's new in 1.11:\n• A tidier top bar: the buttons are grouped into drop-down menus (My Results, Find Trades, Stock Research, Data & Files, Settings). Import and Broker files are one button, and the new-high message is part of 🔄 Prices\n• Stocks are shown one line per stock per account, with each purchase (lot) listed underneath: date, short or long term, cost and gain\n• When you sell shares, choose which lots go: FIFO (oldest first), LIFO (newest first), Highest cost, or Pick lots by hand. Set your usual choice in ⚙ Settings → Selling shares\n• 🏦 Broker files can bring in just your stocks (📈 Stocks only) and split them into dated lots from your Activity history\n• No more Edge sign-in or extension pop-ups when OptionIQ opens\n• Fixes \"Update now\" failing with \"No such file or directory\" on some new installs"
+    },
+    {
+      "version": "1.10.1",
+      "notes": "What's new in 1.10.1:\n• Fixes \"Your change could not be saved\" after OptionIQ sat open and unused for a while\n• Mac: the desktop icon now starts OptionIQ (the first time, click Allow if the Mac asks about your Documents folder)"
+    },
+    {
+      "version": "1.10",
+      "notes": "What's new in 1.10:\n• 🏦 Broker files can now add an account that isn't in OptionIQ yet (➕ New account in the account lists)\n• The Positions check can add open options that are missing from OptionIQ\n• Assigned shares are no longer counted twice after a Positions check\n• 🔄 Prices now runs by itself every 5 minutes (was 15) while OptionIQ is open in US market hours\n• Opening OptionIQ again (for example from the desktop icon) while it is already running brings up the open window instead of starting a second copy\n• Mac: OptionIQ closes itself a few seconds after you close its window, and the Terminal window closes on its own"
+    },
+    {
+      "version": "1.9",
+      "notes": "What's new in 1.9:\n• New 🎯 80%+ profit button on the Options tab: shows the open trades that have already captured most of their profit, so you can decide to close or roll. Change the % in ⚙ Filters (Profit captured ≥ %); it is remembered\n• Bought options count too: their gain on what you paid\n• While OptionIQ is open, 🔄 Prices runs by itself every 15 minutes during US market hours\n• The phone app now shows each option's price next to what you sold it at (or paid), how much profit is captured, and a 🎯 list of the ones at your target"
+    },
+    {
+      "version": "1.8",
+      "notes": "What's new in 1.8:\n• New 🏦 Broker files button next to ⬆ Import: bring in your Fidelity Positions and Activity & Orders downloads. OptionIQ shows new trades, closes, stock buys and sells and reinvested dividends, and you choose what to add. Nothing is counted twice\n• It also checks your share counts and cost per share against Fidelity and lets you tick the fixes you want\n• 🌐 Get from Fidelity opens the Fidelity pages for you; download the files there and OptionIQ picks them up from your Downloads folder by itself\n• You can pick several yearly Activity files at once\n• New setup step and Settings card \"Cost per share\": reinvested dividend shares at $0 or at their price, and assigned put shares at the strike or at Fidelity's lower cost"
+    },
+    {
+      "version": "1.7",
+      "notes": "What's new in 1.7:\n• A small Week | Month switch above the boxes on 📋 Options: Month shows this month's net P&L, this month's premium and the average monthly net P&L. Your choice is remembered\n• 📱 The phone app's Home screen now shows the same 8 boxes as the computer, with the same Week | Month switch"
+    },
+    {
+      "version": "1.6",
+      "notes": "What's new in 1.6:\n• 📱 Works with the new OptionIQ phone app: log, close, roll and fix trades and add watchlist stocks on your iPhone; OptionIQ adds them here within a minute or two (your data folder must be in OneDrive). A window lists each change as it comes in\n• Close / Roll and ✏️ Edit now ask for the close price per share (for example 0.30), with no minus sign. OptionIQ works out the total with the $0.67 fee, just like a new trade\n• Date boxes start on today's date\n• The update notice shows only what's new since your version, with the buttons at the top"
+    },
+    {
+      "version": "1.5.1",
+      "notes": "New in 1.5.1:\n• 📊 Excel no longer stops with \"Invalid count value\" when a week had more options bought than sold\n• Opening a second copy of OptionIQ (for example a test copy) no longer moves your desktop icon to that copy"
+    },
+    {
+      "version": "1.5",
+      "notes": "New in 1.5:\n• ＋ New Trade and ＋ New Holding now open in a pop-up window, so you can always see them, even when the page is scrolled down\n• ✏️ Edit on a trade or holding also opens a pop-up with large boxes that show the current values"
+    },
+    {
+      "version": "1.4",
+      "notes": "New in 1.4:\n• ⬆ Import now works with your own spreadsheet layout. OptionIQ guesses which column is which, you fix any wrong guess from drop-down lists, and you see a preview before anything is saved\n• Understands words like Put/Call, Sell/Buy, Sell to Open, Closed and Expired, picks the right sheet in an Excel file, and skips totals rows\n• Clear Add and Replace buttons, and your column choices are remembered for next time"
+    },
+    {
+      "version": "1.3.2",
+      "notes": "New in 1.3.2:\n• New versions are offered as soon as you start the app\n• Updates are much faster, show an \"Updating OptionIQ\" window and reopen the app by themselves"
+    },
+    {
+      "version": "1.3",
+      "notes": "New in 1.3:\n• Screener gives each trade a 0–100 Score and lists the best first (hover over the Score to see why)\n• Weekly and Monthly quick settings in the Screener\n• New 🔁 Roll candidates: shows roll choices for your open puts and calls, with your own settings for days, delta, in the money, and puts or calls\n• Premiums shown after the $0.67 fee\n• Warnings for upcoming dividends, too much in one sector, and price support levels\n• The price message at the top can now be closed with ✕"
+    }
+  ],
+  "windows": {
+    "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
+    "sha256": "75bd248a1c4b6c32b19f75946758285737d2b9dbeaf04a85996e7cc3237820c7"
   },
-  {
-   "version": "1.20",
-   "notes": "What's new in 1.20:\n• 📖 User manual in ⚙ Settings: opens the newest user manual (a PDF). It downloads the latest copy when there is one, and opens your saved copy when you are offline\n• The user manual has fresh pictures of every screen, and the Covered Call Table chapter now explains the What-if picks"
-  },
-  {
-   "version": "1.19",
-   "notes": "What's new in 1.19:\n• 🧮 What-if plan on 📞 Covered Call Table: click a premium (or drag down a column to pick several stocks) to plan a covered call. One pick per stock. The What-if pick column shows each pick, with a Contracts box to sell fewer, and a + New Trade button to open the trade\n• The table's top row adds up your picks: premium collected, cost basis, value, if called away, gains and return\n• Clear picks removes the whole plan. The plan is kept until you clear it"
-  },
-  {
-   "version": "1.18.1",
-   "notes": "What's new in 1.18.1:\n• 📞 Covered Call Table: click any column heading to sort the lines by it, and click again to flip the order. The % columns sort by the premium for all of that line's free contracts"
-  },
-  {
-   "version": "1.18",
-   "notes": "What's new in 1.18:\n• New 📞 Covered Call Table (🔍 Find Trades menu, or the orange button on the 🏦 Stocks tab): every stock where you have 100 or more shares without a covered call, one line per account. Columns show the call at the first strike at or above +5%, +10%, +15% and +20% of today's price\n• Pick an expiry at the top (every Friday out to 45 days) and the table changes at once. Each premium is the middle of bid and ask per share, with the total for all your free contracts under it. Click a premium to open ➕ New Trade already filled in\n• A Totals line at the top adds up cost basis, current value, premium, what the shares would sell for if called away, and the gain if called. It stays in view as you scroll\n• 🏦 Stocks tab: a tick box in the top-left heading selects every holding shown, and a stock held in several lots has a box that selects all its lots\n• Deleting trades or holdings, one or many, now asks twice before anything is removed"
-  },
-  {
-   "version": "1.17",
-   "notes": "What's new in 1.17:\n• 📁 Data & Files → 🌐 Get my files from Fidelity opens Fidelity in its own OptionIQ window. Sign in there as usual (you type your password; OptionIQ never sees it), press Download on the Positions page, then on the Activity page that opens next. The files are saved in My Data › Broker files, the Fidelity window closes, and OptionIQ opens them for you\n• Fidelity accounts now match your OptionIQ accounts by the last 4 digits of the account number (for example ••1234 goes to \"1234 Old IRA\"), even after you rename an account\n• Positions check: stocks holding shares from assigned puts keep their cost (the strike price). For other stocks, Fidelity's cost is ticked to copy, since a gap there is usually a typing slip"
-  },
-  {
-   "version": "1.16.1",
-   "notes": "What's new in 1.16.1:\n• After the 4 PM close, the S&P 500 and Nasdaq now keep showing the day's closing numbers with a grey CLOSED tag until 6 PM New York time, when the futures start their new night session\n• Over the weekend they show Friday's close until the futures reopen on Sunday at 6 PM"
-  },
-  {
-   "version": "1.16",
-   "notes": "What's new in 1.16:\n• New line at the top right: the S&P 500 and the Nasdaq themselves. During market hours (9:30 AM to 4 PM New York time) they show the real indexes with a green OPEN tag; when the market is closed they switch to the futures (S&P 500 and Nasdaq 100 futures) with an amber FUTURES tag\n• Each shows today's change in points and %, and its all-time high (ATH) with how far below it the price is now\n• The S&P 500 sits right above SPY and the Nasdaq right above QQQ. The numbers refresh every 2 minutes and need no price key"
-  },
-  {
-   "version": "1.15.3",
-   "notes": "What's new in 1.15.3:\n• The all-time high (ATH) shown next to S&P 500 (SPY) and Nasdaq 100 (QQQ) is now correct. Before, OptionIQ only counted days it was open, so it missed the Oct 6 record. Now each 🔄 Update Prices looks back over the past year and keeps the real highest price and its date"
-  },
-  {
-   "version": "1.15.2",
-   "notes": "What's new in 1.15.2:\n• 🏦 Stocks: ⚙ Filters has new choices: Shares (at least or at most a number, for example at least 100), Market Value (at least or at most a dollar amount), Gain or Loss (winners, losers, or up or down at least a % you type), Calls on it (has an open call or no open call), and Held (a year or less, or more than a year)\n• Status names are clearer: \"All (holding and sold)\" and \"Holding (not sold)\"\n• Total Value and Filtered Net Gain/Loss add up only the stocks the filters leave showing"
-  },
-  {
-   "version": "1.15.1",
-   "notes": "What's new in 1.15.1:\n• 🏦 Stocks: next to Filtered Net Gain/Loss you now see Total Value, what the stocks shown are worth today (shares × current price). It follows your search and filters, so pick one account or one stock to see its value and its gain or loss side by side"
-  },
-  {
-   "version": "1.15",
-   "notes": "What's new in 1.15:\n• 🏦 Stocks: a new 📞 Sell Call button on each stock where you hold 100 or more shares without a call on them. It opens ➕ New Trade already filled in as a covered call (account, ticker, price, Call, Sell, Open, and how many contracts your free shares cover). Just add the strike, expiry and premium\n• Stocks whose shares all have an open call show ✔ Covered instead, and it can't be clicked\n• If you type more contracts than your free shares cover, the window warns you in red"
-  },
-  {
-   "version": "1.14",
-   "notes": "What's new in 1.14:\n• The S&P 500 (SPY) and Nasdaq 100 (QQQ) names at the top right now open that fund's chart on Yahoo Finance\n• 🔬 Stock Analysis has a new switch: ⭐ My watchlist, or ✏ Tickers I type. Type any tickers with commas or semicolons between them (for example AAPL, MSFT; NVDA) and get BUY / HOLD / TRIM for each. Your watchlist results are kept separately\n• New columns on Stock Analysis: Buy near, Take profit and Stop below, with how far each is from today's price. Point at a figure to see where it comes from. They are guides from past prices, not advice"
-  },
-  {
-   "version": "1.13.1",
-   "notes": "What's new in 1.13.1:\n• Fixes changes made on the phone sometimes not reaching the computer. When OneDrive was still bringing a phone change down, OptionIQ set it aside instead of applying it. It now waits and tries again each minute\n• Closing only some of the contracts of a trade on the phone now works on the computer too"
-  },
-  {
-   "version": "1.13",
-   "notes": "What's new in 1.13:\n• New 🧭 Portfolio Review (🔬 Stock Research menu): one click looks at all your stocks and open options and gives each a suggestion (Buy more, Hold, Reduce, Sell; Take profit, Let expire, Close, Roll...) with the reason\n• A to-do list, most urgent first, with Done? ticks that are remembered\n• Cash-secured put ideas for the stocks in your Stock Analysis: strike, expiry, premium, and a cash box that adds up what you'd use\n• You can change any suggestion, and set your profit target and limits in ⚙\n• 📊 Export to Excel saves the review in My Data → Portfolio Reviews\n• Suggestions are rules-based ideas, not financial advice"
-  },
-  {
-   "version": "1.12.2",
-   "notes": "What's new in 1.12.2:\n• 📈 Stocks: the Call Premium column now counts every call you sold on a stock since the oldest shares you still hold. Calls sold before a later put assignment were left out before\n• Stocks you bought yourself (not from an assigned put) now show their call premium too, once you hold 100 or more shares"
-  },
-  {
-   "version": "1.12.1",
-   "notes": "What's new in 1.12.1:\n• On 📋 Options, the box \"Open Positions Net P&L\" is now called \"Premium Collected for Open Positions\" (it always showed the premium on your open trades)\n• Under it, two new lines from today's option prices: \"Cost to close now\" (what buying back everything would cost, with the $0.67 fee) and \"If closed now\" (what you would keep). Any option without a price yet is named, so the numbers add up\n• The phone app's Home box shows the same"
-  },
-  {
-   "version": "1.12",
-   "notes": "What's new in 1.12:\n• Close or roll just some of a trade's contracts: the Close window has a new \"Contracts to close\" box. For example, roll 1 of 2 puts; the other stays open as its own trade (on the phone too)\n• ✂ Split: the new ✂ button next to Close turns one trade into two, so each part can be rolled, closed or assigned on its own\n• Saving no longer fails with \"Access is denied\" when OneDrive or another sync program is busy with your data file"
-  },
-  {
-   "version": "1.11",
-   "notes": "What's new in 1.11:\n• A tidier top bar: the buttons are grouped into drop-down menus (My Results, Find Trades, Stock Research, Data & Files, Settings). Import and Broker files are one button, and the new-high message is part of 🔄 Prices\n• Stocks are shown one line per stock per account, with each purchase (lot) listed underneath: date, short or long term, cost and gain\n• When you sell shares, choose which lots go: FIFO (oldest first), LIFO (newest first), Highest cost, or Pick lots by hand. Set your usual choice in ⚙ Settings → Selling shares\n• 🏦 Broker files can bring in just your stocks (📈 Stocks only) and split them into dated lots from your Activity history\n• No more Edge sign-in or extension pop-ups when OptionIQ opens\n• Fixes \"Update now\" failing with \"No such file or directory\" on some new installs"
-  },
-  {
-   "version": "1.10.1",
-   "notes": "What's new in 1.10.1:\n• Fixes \"Your change could not be saved\" after OptionIQ sat open and unused for a while\n• Mac: the desktop icon now starts OptionIQ (the first time, click Allow if the Mac asks about your Documents folder)"
-  },
-  {
-   "version": "1.10",
-   "notes": "What's new in 1.10:\n• 🏦 Broker files can now add an account that isn't in OptionIQ yet (➕ New account in the account lists)\n• The Positions check can add open options that are missing from OptionIQ\n• Assigned shares are no longer counted twice after a Positions check\n• 🔄 Prices now runs by itself every 5 minutes (was 15) while OptionIQ is open in US market hours\n• Opening OptionIQ again (for example from the desktop icon) while it is already running brings up the open window instead of starting a second copy\n• Mac: OptionIQ closes itself a few seconds after you close its window, and the Terminal window closes on its own"
-  },
-  {
-   "version": "1.9",
-   "notes": "What's new in 1.9:\n• New 🎯 80%+ profit button on the Options tab: shows the open trades that have already captured most of their profit, so you can decide to close or roll. Change the % in ⚙ Filters (Profit captured ≥ %); it is remembered\n• Bought options count too: their gain on what you paid\n• While OptionIQ is open, 🔄 Prices runs by itself every 15 minutes during US market hours\n• The phone app now shows each option's price next to what you sold it at (or paid), how much profit is captured, and a 🎯 list of the ones at your target"
-  },
-  {
-   "version": "1.8",
-   "notes": "What's new in 1.8:\n• New 🏦 Broker files button next to ⬆ Import: bring in your Fidelity Positions and Activity & Orders downloads. OptionIQ shows new trades, closes, stock buys and sells and reinvested dividends, and you choose what to add. Nothing is counted twice\n• It also checks your share counts and cost per share against Fidelity and lets you tick the fixes you want\n• 🌐 Get from Fidelity opens the Fidelity pages for you; download the files there and OptionIQ picks them up from your Downloads folder by itself\n• You can pick several yearly Activity files at once\n• New setup step and Settings card \"Cost per share\": reinvested dividend shares at $0 or at their price, and assigned put shares at the strike or at Fidelity's lower cost"
-  },
-  {
-   "version": "1.7",
-   "notes": "What's new in 1.7:\n• A small Week | Month switch above the boxes on 📋 Options: Month shows this month's net P&L, this month's premium and the average monthly net P&L. Your choice is remembered\n• 📱 The phone app's Home screen now shows the same 8 boxes as the computer, with the same Week | Month switch"
-  },
-  {
-   "version": "1.6",
-   "notes": "What's new in 1.6:\n• 📱 Works with the new OptionIQ phone app: log, close, roll and fix trades and add watchlist stocks on your iPhone; OptionIQ adds them here within a minute or two (your data folder must be in OneDrive). A window lists each change as it comes in\n• Close / Roll and ✏️ Edit now ask for the close price per share (for example 0.30), with no minus sign. OptionIQ works out the total with the $0.67 fee, just like a new trade\n• Date boxes start on today's date\n• The update notice shows only what's new since your version, with the buttons at the top"
-  },
-  {
-   "version": "1.5.1",
-   "notes": "New in 1.5.1:\n• 📊 Excel no longer stops with \"Invalid count value\" when a week had more options bought than sold\n• Opening a second copy of OptionIQ (for example a test copy) no longer moves your desktop icon to that copy"
-  },
-  {
-   "version": "1.5",
-   "notes": "New in 1.5:\n• ＋ New Trade and ＋ New Holding now open in a pop-up window, so you can always see them, even when the page is scrolled down\n• ✏️ Edit on a trade or holding also opens a pop-up with large boxes that show the current values"
-  },
-  {
-   "version": "1.4",
-   "notes": "New in 1.4:\n• ⬆ Import now works with your own spreadsheet layout. OptionIQ guesses which column is which, you fix any wrong guess from drop-down lists, and you see a preview before anything is saved\n• Understands words like Put/Call, Sell/Buy, Sell to Open, Closed and Expired, picks the right sheet in an Excel file, and skips totals rows\n• Clear Add and Replace buttons, and your column choices are remembered for next time"
-  },
-  {
-   "version": "1.3.2",
-   "notes": "New in 1.3.2:\n• New versions are offered as soon as you start the app\n• Updates are much faster, show an \"Updating OptionIQ\" window and reopen the app by themselves"
-  },
-  {
-   "version": "1.3",
-   "notes": "New in 1.3:\n• Screener gives each trade a 0–100 Score and lists the best first (hover over the Score to see why)\n• Weekly and Monthly quick settings in the Screener\n• New 🔁 Roll candidates: shows roll choices for your open puts and calls, with your own settings for days, delta, in the money, and puts or calls\n• Premiums shown after the $0.67 fee\n• Warnings for upcoming dividends, too much in one sector, and price support levels\n• The price message at the top can now be closed with ✕"
+  "mac": {
+    "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
+    "sha256": "79fca7fc96b3910d79c188ebd9ff175e7ef6baa641edcc496516c74e02327fa3"
   }
- ],
- "windows": {
-  "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-  "sha256": "fade83f2e587ce4e7d9ddb0ad6bb85b428fcbcfb1c0ed2f505f10838f33616d9"
- },
- "mac": {
-  "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-  "sha256": "e3c6cc15743967a913318e28e369f534fc86293cd032903d197ae7605b9d694a"
- }
 }
