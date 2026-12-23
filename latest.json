@@ -1,8 +1,12 @@
 {
-  "version": "1.22",
-  "date": "2026-12-15",
-  "notes": "What's new in 1.22:\n• Covered Call Table: the picks summary, the Totals picks line and the table summary now count only the accounts you tick on the account tabs\n• What-if picks: the Totals row lists how many picks are on each expiry date, and dates with no picks are hidden\n• The screener service is unchanged, so no restart step is needed beyond the usual one",
+  "version": "1.23",
+  "date": "2026-12-23",
+  "notes": "What's new in 1.23:\n• Cash from Fidelity: your core cash (like SPAXX) and money market funds (like FZDXX) in your Fidelity Positions file are now kept as each account's cash, not skipped\n• Free to trade: the Options tab On Hold box and the Stocks tab show how much cash is left after the money set aside for your open puts, per account\n• Stocks tab: a new Cash by account table, a Cash box, a With cash total, and ✏ Type cash in myself if you don't use Fidelity\n• ▲ Hide boxes on the Options and Stocks tabs gives the table more room\n• The Screener service now restarts by itself if it stops",
   "history": [
+    {
+      "version": "1.23",
+      "notes": "What's new in 1.23:\n• Cash from Fidelity: your core cash (like SPAXX) and money market funds (like FZDXX) in your Fidelity Positions file are now kept as each account's cash, not skipped\n• Free to trade: the Options tab On Hold box and the Stocks tab show how much cash is left after the money set aside for your open puts, per account\n• Stocks tab: a new Cash by account table, a Cash box, a With cash total, and ✏ Type cash in myself if you don't use Fidelity\n• ▲ Hide boxes on the Options and Stocks tabs gives the table more room\n• The Screener service now restarts by itself if it stops"
+    },
     {
       "version": "1.22",
       "notes": "What's new in 1.22:\n• Covered Call Table: the picks summary, the Totals picks line and the table summary now count only the accounts you tick on the account tabs\n• What-if picks: the Totals row lists how many picks are on each expiry date, and dates with no picks are hidden\n• The screener service is unchanged, so no restart step is needed beyond the usual one"
@@ -130,10 +134,10 @@
   ],
   "windows": {
     "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-    "sha256": "75bd248a1c4b6c32b19f75946758285737d2b9dbeaf04a85996e7cc3237820c7"
+    "sha256": "95540c5924b966d4a3c2c5490af3fe8479e50a13cc2a53c46f55950260c16c9b"
   },
   "mac": {
     "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-    "sha256": "79fca7fc96b3910d79c188ebd9ff175e7ef6baa641edcc496516c74e02327fa3"
+    "sha256": "004e83edea91bedd5adff99ca4e2c99ac1e570ae780272100007b391b761fb5a"
   }
 }
