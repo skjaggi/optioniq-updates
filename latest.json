@@ -1,8 +1,12 @@
 {
-  "version": "1.23.1",
+  "version": "1.23.2",
   "date": "2026-12-23",
-  "notes": "What's new in 1.23.1:\n• Fidelity files: when you bring in your Positions and Activity files together, an Activity file with nothing new no longer leaves a box open that you had to Cancel\n• A single file with nothing new now has an ✔ OK, close button\n• Fidelity's JOURNALED lines (moves between the cash and margin parts of one account) and lines from accounts you leave out no longer show under Needs a look",
+  "notes": "What's new in 1.23.2:\n• Options tab: Total $ On Hold and Free cash now stay on the right with the other figures, instead of wrapping under the buttons",
   "history": [
+    {
+      "version": "1.23.2",
+      "notes": "What's new in 1.23.2:\n• Options tab: Total $ On Hold and Free cash now stay on the right with the other figures, instead of wrapping under the buttons"
+    },
     {
       "version": "1.23.1",
       "notes": "What's new in 1.23.1:\n• Fidelity files: when you bring in your Positions and Activity files together, an Activity file with nothing new no longer leaves a box open that you had to Cancel\n• A single file with nothing new now has an ✔ OK, close button\n• Fidelity's JOURNALED lines (moves between the cash and margin parts of one account) and lines from accounts you leave out no longer show under Needs a look"
@@ -138,10 +142,10 @@
   ],
   "windows": {
     "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-    "sha256": "1e82d8693029e4595f4f50af6d277fbcb704db4dd54ffb738e4fcbd15a8d8354"
+    "sha256": "d258f4f83b1166d0b7c5f6fa645ac71abad3372f3556426a49701eea4a5dcbf0"
   },
   "mac": {
     "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-    "sha256": "636fe72a959e4af0272b0d45cd03a4a8901e5b7cee689a17115e4e3a0bd4cef1"
+    "sha256": "99fe6a0963ca1e9fe4c6105a6ed520f46c226ceaf4350ce5863fcfb869b9db3e"
   }
 }
