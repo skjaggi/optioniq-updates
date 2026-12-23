@@ -1,8 +1,12 @@
 {
-  "version": "1.23",
+  "version": "1.23.1",
   "date": "2026-12-23",
-  "notes": "What's new in 1.23:\n• Cash from Fidelity: your core cash (like SPAXX) and money market funds (like FZDXX) in your Fidelity Positions file are now kept as each account's cash, not skipped\n• Free to trade: the Options tab On Hold box and the Stocks tab show how much cash is left after the money set aside for your open puts, per account\n• Stocks tab: a new Cash by account table, a Cash box, a With cash total, and ✏ Type cash in myself if you don't use Fidelity\n• ▲ Hide boxes on the Options and Stocks tabs gives the table more room\n• The Screener service now restarts by itself if it stops",
+  "notes": "What's new in 1.23.1:\n• Fidelity files: when you bring in your Positions and Activity files together, an Activity file with nothing new no longer leaves a box open that you had to Cancel\n• A single file with nothing new now has an ✔ OK, close button\n• Fidelity's JOURNALED lines (moves between the cash and margin parts of one account) and lines from accounts you leave out no longer show under Needs a look",
   "history": [
+    {
+      "version": "1.23.1",
+      "notes": "What's new in 1.23.1:\n• Fidelity files: when you bring in your Positions and Activity files together, an Activity file with nothing new no longer leaves a box open that you had to Cancel\n• A single file with nothing new now has an ✔ OK, close button\n• Fidelity's JOURNALED lines (moves between the cash and margin parts of one account) and lines from accounts you leave out no longer show under Needs a look"
+    },
     {
       "version": "1.23",
       "notes": "What's new in 1.23:\n• Cash from Fidelity: your core cash (like SPAXX) and money market funds (like FZDXX) in your Fidelity Positions file are now kept as each account's cash, not skipped\n• Free to trade: the Options tab On Hold box and the Stocks tab show how much cash is left after the money set aside for your open puts, per account\n• Stocks tab: a new Cash by account table, a Cash box, a With cash total, and ✏ Type cash in myself if you don't use Fidelity\n• ▲ Hide boxes on the Options and Stocks tabs gives the table more room\n• The Screener service now restarts by itself if it stops"
@@ -134,10 +138,10 @@
   ],
   "windows": {
     "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-    "sha256": "95540c5924b966d4a3c2c5490af3fe8479e50a13cc2a53c46f55950260c16c9b"
+    "sha256": "1e82d8693029e4595f4f50af6d277fbcb704db4dd54ffb738e4fcbd15a8d8354"
   },
   "mac": {
     "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-    "sha256": "004e83edea91bedd5adff99ca4e2c99ac1e570ae780272100007b391b761fb5a"
+    "sha256": "636fe72a959e4af0272b0d45cd03a4a8901e5b7cee689a17115e4e3a0bd4cef1"
   }
 }
