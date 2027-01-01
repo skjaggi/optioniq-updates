@@ -376,7 +376,7 @@
 
   // ---- phone calendar --------------------------------------------------------
   function addToCalendar(list) {
-    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Quantum Nexus LLC.//OptionIQ Phone//EN", "CALSCALE:GREGORIAN"];
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Quantaris Nexus//OptionIQ Phone//EN", "CALSCALE:GREGORIAN"];
     var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
     list.forEach(function (t) {
       var d = t.expDate.replace(/-/g, ""), end = new Date(t.expDate + "T00:00:00");
@@ -898,9 +898,9 @@
 
   // ---- first start ------------------------------------------------------------
   function termsScreen() {
-    return '<div class="welcome">' + header("OptionIQ", "by Quantum Nexus LLC.") +
+    return '<div class="welcome">' + header("OptionIQ", "by Quantaris Nexus") +
       '<div class="card"><p>Your pocket companion to OptionIQ on your computer: log and close trades, see what expires soon, check live prices.</p>' +
-      '<p class="muted small">Your trades stay in your own cloud drive. Quantum Nexus LLC. does not receive your information. Not financial advice.</p></div>' +
+      '<p class="muted small">Your trades stay in your own cloud drive. Quantaris Nexus does not receive your information. Not financial advice.</p></div>' +
       '<iframe class="terms" src="terms.txt" title="Terms of Use"></iframe>' +
       '<label class="agree"><input type="checkbox" id="agree"> I agree to the Terms of Use</label>' +
       '<div class="actions"><button class="btn primary" data-act="agree">Continue</button></div></div>';
@@ -928,7 +928,7 @@
       : ui.problem ? '<div class="notice">' + esc(ui.problem) + "</div>" : "";
     var tabs = [["home", "Home"], ["trades", "Options"], ["holdings", "Stocks"], ["watch", "Watch"], ["markets", "Markets"], ["more", "More"]];
     app.innerHTML = '<main>' + problem + (ui.busy ? '<div class="busy">' + esc(ui.busy) + "</div>" : "") + body +
-      '<footer>© 2026 Quantum Nexus LLC. All rights reserved.</footer></main>' +
+      '<footer>© 2026 Quantaris Nexus. All rights reserved.</footer></main>' +
       // + logs a trade on Home and Options, adds a stock on Watch; not shown elsewhere.
       (v && (ui.tab === "home" || ui.tab === "trades") ? '<button class="fab" data-act="new" aria-label="New trade">+</button>' : "") +
       (v && ui.tab === "watch" ? '<button class="fab" data-act="watch-add" aria-label="Add to watchlist">+</button>' : "") +
