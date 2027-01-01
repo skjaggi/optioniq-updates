@@ -12,7 +12,7 @@
 //                          plus the funds SPY and QQQ
 //
 // It keeps nothing: no trades, accounts or amounts, only the contracts asked
-// about in each request. © Quantum Nexus LLC.
+// about in each request. © Quantaris Nexus
 
 const ALLOWED_ORIGINS = ["https://skjaggi.github.io"];
 const MAX_CONTRACTS = 120;
@@ -185,7 +185,7 @@ export default {
           .map(o => Object.assign({ strike: o.strike }, priceOf(o)));
         return reply({ ok: true, message: "Yahoo answered. Live prices are working.", expiry: new Date(ch.expiry * 1000).toISOString().slice(0, 10), puts: sample }, 200, allow);
       }
-      return new Response("OptionIQ prices is running. © Quantum Nexus LLC.", { headers: { "Content-Type": "text/plain" } });
+      return new Response("OptionIQ prices is running. © Quantaris Nexus", { headers: { "Content-Type": "text/plain" } });
     } catch (e) {
       return reply({ ok: false, error: String(e.message || e) }, 502, allow);
     }
