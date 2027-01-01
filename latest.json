@@ -1,8 +1,12 @@
 {
-  "version": "1.23.2",
-  "date": "2026-12-23",
-  "notes": "What's new in 1.23.2:\n• Options tab: Total $ On Hold and Free cash now stay on the right with the other figures, instead of wrapping under the buttons",
+  "version": "1.23.3",
+  "date": "2027-01-01",
+  "notes": "What's new in 1.23.3:\n• New company name: OptionIQ is now by Quantaris Nexus. It shows at the top left, in the bottom line, in ⚙ Settings → About and in the Terms of Use\n• Nothing else changes: your trades, settings and the way the app works stay the same",
   "history": [
+    {
+      "version": "1.23.3",
+      "notes": "What's new in 1.23.3:\n• New company name: OptionIQ is now by Quantaris Nexus. It shows at the top left, in the bottom line, in ⚙ Settings → About and in the Terms of Use\n• Nothing else changes: your trades, settings and the way the app works stay the same"
+    },
     {
       "version": "1.23.2",
       "notes": "What's new in 1.23.2:\n• Options tab: Total $ On Hold and Free cash now stay on the right with the other figures, instead of wrapping under the buttons"
@@ -142,10 +146,10 @@
   ],
   "windows": {
     "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-update.zip",
-    "sha256": "d258f4f83b1166d0b7c5f6fa645ac71abad3372f3556426a49701eea4a5dcbf0"
+    "sha256": "0fee6918c2c72bfc73e41bb3912fa2244532e76044944f72431ec6f90e49a89f"
   },
   "mac": {
     "url": "https://raw.githubusercontent.com/skjaggi/optioniq-updates/main/OptionIQ-for-Mac.zip",
-    "sha256": "99fe6a0963ca1e9fe4c6105a6ed520f46c226ceaf4350ce5863fcfb869b9db3e"
+    "sha256": "943a2277d6b131a8f8122dbd794324be9812bf20c18e8ab9fb7d40cd0c892419"
   }
 }
